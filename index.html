@@ -35,6 +35,13 @@
 
   <div id="log"></div>
 
+  <!-- Hidden audio players for your Math sequence -->
+  <audio id="math1" src="what-the-hell-you-say.mp3"></audio>
+  <audio id="math2" src="why-no-study.mp3"></audio>
+  <audio id="math3" src="haiyaa.mp3"></audio>
+
+  
+
   <script>
     // ==========================================
     // FUNCTION 1: LISTEN TO YOUR MICROPHONE
@@ -65,6 +72,31 @@
     // ==========================================
     // FUNCTION 2: SORT THE SENTENCE INTO A BUCKET
     // ==========================================
+
+    // ==========================================
+    // FUNCTION 3: PLAY MULTIPLE CLIPS IN ORDER
+    // ==========================================
+    function playSequence(audioIds) {
+      let index = 0;
+
+      function playNext() {
+        if (index >= audioIds.length) return; // Stop when all clips have played
+
+        const currentAudio = document.getElementById(audioIds[index]);
+        currentAudio.currentTime = 0;
+        currentAudio.play();
+
+        // Wait for THIS clip to finish, then move to the next one
+        currentAudio.onended = () => {
+          index++;
+          playNext();
+        };
+      }
+
+      playNext();
+    }
+
+    
     function sortSentence() {
       const input = document.getElementById("textInput");
       const rawText = input.value.trim();
@@ -95,7 +127,11 @@
         category = "Math Question";
         cssClass = "math";
         reason = "Found math operation + numbers (digits or words).";
+        // Plays math1 -> waits -> plays math2 -> waits -> plays math3!
+        playSequence(["math1", "math2", "math3"]);
+      
       } 
+    
       else if (isQuestion && isAboutYou) {
         category = "Personal Question";
         cssClass = "personal";
